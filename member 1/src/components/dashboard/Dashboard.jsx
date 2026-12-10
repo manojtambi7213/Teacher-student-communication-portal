@@ -4,8 +4,10 @@ import { studentData } from "../../data/studentData";
 import { Logo } from "../Logo";
 import AttendanceCard from "./AttendanceCard";
 import CourseList from "./CourseList";
+import CourseProgressTracker from "./CourseProgressTracker";
 import MentorCard from "./MentorCard";
 import StudentProfile from "./StudentProfile";
+import SupportSystem from "./SupportSystem";
 import "./Dashboard.css";
 
 export default function Dashboard() {
@@ -56,6 +58,8 @@ export default function Dashboard() {
         </div>
 
         <CourseList />
+        <CourseProgressTracker />
+        <SupportSystem />
       </main>
 
       <footer className="student-dashboard__footer">

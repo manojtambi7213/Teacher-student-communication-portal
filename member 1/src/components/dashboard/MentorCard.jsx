@@ -17,7 +17,7 @@ export default function MentorCard() {
 
   return (
     <section className="dashboard-card mentor-card">
-      <span className="dashboard-eyebrow">Faculty mentor</span>
+      <span className="dashboard-eyebrow">My mentor</span>
       <div className="mentor-card__identity">
         <div className="mentor-card__avatar">{getInitials(mentor.name)}</div>
         <div>

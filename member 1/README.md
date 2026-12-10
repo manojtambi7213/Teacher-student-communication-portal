@@ -34,3 +34,10 @@ Supabase Auth for email/password authentication.
 All student, mentor, attendance, and course information is stored in
 `src/data/studentData.js`. Dashboard components and the public overview read
 from this object; do not duplicate profile values in UI components.
+
+## Communication center
+
+The student dashboard separates academic faculty queries from non-academic
+mentor support. Faculty queries and mentor support requests use separate
+local-storage keys and reusable ticket components. The faculty form starts
+without a preselected faculty; students can enter the faculty name manually.
