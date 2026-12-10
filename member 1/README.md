@@ -28,3 +28,9 @@ Supabase Auth for email/password authentication.
 - Password recovery emails redirect to `/forgot-password`.
 - Authenticated users can access `/dashboard`; unauthenticated visitors are
   redirected to `/login`.
+
+## Student data source
+
+All student, mentor, attendance, and course information is stored in
+`src/data/studentData.js`. Dashboard components and the public overview read
+from this object; do not duplicate profile values in UI components.

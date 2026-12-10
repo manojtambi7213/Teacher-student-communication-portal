@@ -87,7 +87,7 @@ export function Signup() {
           {error && <div className="mb-5"><Alert type="error">{error}</Alert></div>}
           <label className="block">
             <span className="text-sm font-semibold text-slate-700">Full name</span>
-            <input type="text" value={fullName} onChange={(event) => setFullName(event.target.value)} autoComplete="name" placeholder="Alex Morgan" className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10" />
+            <input type="text" value={fullName} onChange={(event) => setFullName(event.target.value)} autoComplete="name" placeholder="Enter your full name" className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10" />
           </label>
           <label className="mt-5 block">
             <span className="text-sm font-semibold text-slate-700">Email address</span>

@@ -1,0 +1,544 @@
+.student-dashboard {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(91, 92, 226, 0.12), transparent 24rem),
+    #f4f6fb;
+  color: #172135;
+}
+
+.student-dashboard__header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(203, 213, 225, 0.8);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+}
+
+.student-dashboard__header-inner,
+.student-dashboard__main,
+.student-dashboard__footer {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.student-dashboard__header-inner {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.student-dashboard__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.student-dashboard__semester {
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.student-dashboard__header-actions button {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  padding: 9px 14px;
+  color: #475569;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.student-dashboard__header-actions button:hover {
+  border-color: #5b5ce2;
+  color: #5b5ce2;
+}
+
+.student-dashboard__main {
+  padding-block: 44px 70px;
+}
+
+.student-dashboard__welcome {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.student-dashboard__welcome > div:first-child > span {
+  color: #5b5ce2;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.student-dashboard__welcome h1 {
+  margin: 8px 0 8px;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.student-dashboard__welcome p {
+  max-width: 620px;
+  margin: 0;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.student-dashboard__welcome-badge {
+  min-width: 180px;
+  border: 1px solid #dbe4ee;
+  border-radius: 16px;
+  background: #fff;
+  padding: 16px 18px;
+  box-shadow: 0 10px 30px rgba(23, 33, 53, 0.06);
+}
+
+.student-dashboard__welcome-badge small,
+.student-dashboard__welcome-badge strong {
+  display: block;
+}
+
+.student-dashboard__welcome-badge small {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.student-dashboard__welcome-badge strong {
+  margin-top: 5px;
+  color: #08795b;
+}
+
+.student-dashboard__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.8fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.student-dashboard__side {
+  display: grid;
+  gap: 22px;
+}
+
+.dashboard-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  background: #fff;
+  padding: 26px;
+  box-shadow: 0 18px 50px rgba(23, 33, 53, 0.07);
+}
+
+.dashboard-eyebrow {
+  color: #5b5ce2;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.student-profile__hero {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 17px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 24px;
+}
+
+.student-profile__avatar,
+.mentor-card__avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #5b5ce2, #8b8df7);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 12px 24px rgba(91, 92, 226, 0.22);
+}
+
+.student-profile__avatar {
+  width: 68px;
+  height: 68px;
+  font-size: 1.3rem;
+}
+
+.student-profile__hero h2,
+.mentor-card h2,
+.course-list h2 {
+  margin: 5px 0 3px;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.student-profile__hero p,
+.mentor-card__identity p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.dashboard-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  background: #dcfce7;
+  padding: 8px 12px;
+  color: #08795b;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.dashboard-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.dashboard-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 26px 0 0;
+}
+
+.dashboard-detail--wide {
+  grid-column: span 2;
+}
+
+.dashboard-detail dt,
+.mentor-card__meta dt {
+  color: #94a3b8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dashboard-detail dd,
+.mentor-card__meta dd {
+  margin: 6px 0 0;
+  color: #334155;
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.student-profile__school {
+  margin-top: 24px;
+  border-radius: 16px;
+  background: #f8f9ff;
+  padding: 17px 19px;
+}
+
+.student-profile__school span {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.student-profile__school strong {
+  display: block;
+  margin-top: 5px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.attendance-card {
+  text-align: center;
+}
+
+.attendance-card__ring {
+  --attendance-progress: 284deg;
+  display: grid;
+  width: 150px;
+  height: 150px;
+  place-items: center;
+  margin: 22px auto 18px;
+  border-radius: 50%;
+  background: conic-gradient(#5b5ce2 var(--attendance-progress), #e9eafc 0);
+  position: relative;
+}
+
+.attendance-card__ring::before {
+  content: "";
+  position: absolute;
+  width: 114px;
+  height: 114px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.attendance-card__ring div {
+  position: relative;
+  z-index: 1;
+}
+
+.attendance-card__ring strong,
+.attendance-card__ring small {
+  display: block;
+}
+
+.attendance-card__ring strong {
+  font-size: 2rem;
+}
+
+.attendance-card__ring small {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.attendance-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 14px;
+  background: #ecfdf5;
+  padding: 11px 15px;
+  text-align: left;
+}
+
+.attendance-card__status > span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: #10b981;
+  color: #fff;
+  font-weight: 900;
+}
+
+.attendance-card__status strong,
+.attendance-card__status small {
+  display: block;
+}
+
+.attendance-card__status strong {
+  color: #08795b;
+}
+
+.attendance-card__status small {
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+.mentor-card__identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.mentor-card__avatar {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+}
+
+.mentor-card__details {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.mentor-card__contact {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-radius: 14px;
+  background: #f8fafc;
+  padding: 12px;
+}
+
+.mentor-card__contact > span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: #e8ebff;
+  color: #5b5ce2;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.mentor-card__contact small,
+.mentor-card__contact strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.mentor-card__contact small {
+  color: #94a3b8;
+  font-size: 0.68rem;
+}
+
+.mentor-card__contact strong {
+  margin-top: 3px;
+  color: #334155;
+  font-size: 0.83rem;
+}
+
+.mentor-card__meta {
+  display: grid;
+  gap: 16px;
+  margin: 22px 0 0;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 20px;
+}
+
+.course-list {
+  margin-top: 22px;
+}
+
+.dashboard-card__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.course-list__count {
+  border-radius: 999px;
+  background: #e8ebff;
+  padding: 8px 13px;
+  color: #5b5ce2;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.course-list__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.course-list__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 15px;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.course-list__item:hover {
+  transform: translateY(-2px);
+  border-color: #c7c8ff;
+  box-shadow: 0 10px 24px rgba(91, 92, 226, 0.08);
+}
+
+.course-list__item > span {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: #f1f2ff;
+  color: #5b5ce2;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.course-list__item h3 {
+  margin: 0;
+  color: #334155;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.student-dashboard__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #dbe4ee;
+  padding-block: 24px;
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 850px) {
+  .student-dashboard__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-dashboard__side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .student-dashboard__header-inner,
+  .student-dashboard__main,
+  .student-dashboard__footer {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .student-dashboard__semester {
+    display: none;
+  }
+
+  .student-dashboard__main {
+    padding-block: 30px 50px;
+  }
+
+  .student-dashboard__welcome {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .student-dashboard__welcome-badge {
+    min-width: 0;
+  }
+
+  .dashboard-card {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .student-profile__hero {
+    grid-template-columns: auto 1fr;
+  }
+
+  .dashboard-status {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .dashboard-detail-grid,
+  .course-list__grid,
+  .student-dashboard__side {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-detail--wide {
+    grid-column: auto;
+  }
+
+  .dashboard-card__heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .student-dashboard__footer {
+    flex-direction: column;
+  }
+}

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowIcon, CheckIcon } from "../components/Icons";
+import { studentData } from "../data/studentData";
 
 const features = [
   {
@@ -20,6 +21,13 @@ const features = [
 ];
 
 export function Home() {
+  const { student, mentor, attendance, courses } = studentData;
+  const overviewItems = [
+    [mentor.name, mentor.designation, "Mentor"],
+    [student.name, student.program, "Student"],
+    [student.school, `${student.status} • ${student.semester}`, "Profile"],
+  ];
+
   return (
     <main>
       <section className="relative overflow-hidden bg-white">
@@ -68,20 +76,16 @@ export function Home() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-2xl bg-indigo-50 p-4">
-                  <p className="text-sm text-slate-500">New messages</p>
-                  <p className="mt-2 text-3xl font-bold text-primary">12</p>
+                  <p className="text-sm text-slate-500">Academic courses</p>
+                  <p className="mt-2 text-3xl font-bold text-primary">{courses.length}</p>
                 </div>
                 <div className="rounded-2xl bg-emerald-50 p-4">
-                  <p className="text-sm text-slate-500">Assignments</p>
-                  <p className="mt-2 text-3xl font-bold text-emerald-700">4</p>
+                  <p className="text-sm text-slate-500">Attendance</p>
+                  <p className="mt-2 text-3xl font-bold text-emerald-700">{attendance.percentage}%</p>
                 </div>
               </div>
               <div className="mt-4 space-y-3">
-                {[
-                  ["Ms. Carter", "I added notes for tomorrow's lesson.", "Now"],
-                  ["Alex", "Can we review question 3?", "5m"],
-                  ["Class update", "The project deadline is Friday.", "12m"],
-                ].map(([name, text, time], index) => (
+                {overviewItems.map(([name, text, tag], index) => (
                   <div key={name} className="flex items-center gap-3 rounded-2xl border border-slate-100 p-3">
                     <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl font-bold ${index === 0 ? "bg-indigo-100 text-primary" : "bg-slate-100 text-slate-600"}`}>
                       {name.charAt(0)}
@@ -90,7 +94,7 @@ export function Home() {
                       <p className="text-sm font-bold">{name}</p>
                       <p className="truncate text-xs text-slate-500">{text}</p>
                     </div>
-                    <span className="text-xs text-slate-400">{time}</span>
+                    <span className="text-xs text-slate-400">{tag}</span>
                   </div>
                 ))}
               </div>
