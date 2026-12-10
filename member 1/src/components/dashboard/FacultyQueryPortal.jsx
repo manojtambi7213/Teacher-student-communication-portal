@@ -54,20 +54,24 @@ export default function FacultyQueryPortal({ queries, onSubmit }) {
       });
     }
 
-    onSubmit({
-      id: `FAC-${Date.now().toString(36).toUpperCase()}`,
-      studentName: student.name,
-      course,
-      facultyName: selectedFaculty,
-      queryType,
-      description: description.trim(),
-      priority,
-      attachmentName: attachment?.name ?? "",
-      attachmentSize: attachment?.size ?? 0,
-      attachmentData,
-      submittedAt: new Date().toISOString(),
-      status: "Pending",
-    });
+    try {
+      await onSubmit({
+        id: `FAC-${Date.now().toString(36).toUpperCase()}`,
+        studentName: student.name,
+        course,
+        facultyName: selectedFaculty,
+        queryType,
+        description: description.trim(),
+        priority,
+        attachmentName: attachment?.name ?? "",
+        attachmentSize: attachment?.size ?? 0,
+        attachmentData,
+        submittedAt: new Date().toISOString(),
+        status: "Pending",
+      });
+    } catch {
+      return;
+    }
 
     setFacultySelection("");
     setFacultyName("");

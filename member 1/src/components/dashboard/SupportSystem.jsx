@@ -1,10 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   loadFacultyQueries,
   loadMentorSupportRequests,
   saveFacultyQueries,
   saveMentorSupportRequests,
 } from "../../data/queryStorage";
+import { useAuth } from "../../context/AuthContext";
 import FacultyQueryPortal from "./FacultyQueryPortal";
 import MentorSupportPortal from "./MentorSupportPortal";
 
@@ -18,10 +19,48 @@ function formatDate(date) {
 }
 
 export default function SupportSystem() {
+  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState("faculty");
-  const [facultyQueries, setFacultyQueries] = useState(loadFacultyQueries);
-  const [mentorRequests, setMentorRequests] = useState(loadMentorSupportRequests);
+  const [facultyQueries, setFacultyQueries] = useState([]);
+  const [mentorRequests, setMentorRequests] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [storageError, setStorageError] = useState("");
+
+  useEffect(() => {
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+
+    let mounted = true;
+    setLoading(true);
+    setStorageError("");
+
+    Promise.all([
+      loadFacultyQueries(user.id),
+      loadMentorSupportRequests(user.id),
+    ])
+      .then(([queries, requests]) => {
+        if (!mounted) return;
+        setFacultyQueries(queries);
+        setMentorRequests(requests);
+      })
+      .catch((error) => {
+        if (!mounted) return;
+        setStorageError(
+          error instanceof Error
+            ? error.message
+            : "Unable to load Supabase support records.",
+        );
+      })
+      .finally(() => {
+        if (mounted) setLoading(false);
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, [user]);
 
   const pendingCount =
     facultyQueries.filter((query) => query.status === "Pending").length +
@@ -48,25 +87,25 @@ export default function SupportSystem() {
     [facultyQueries, mentorRequests],
   );
 
-  function submitFacultyQuery(query) {
+  async function submitFacultyQuery(query) {
     setStorageError("");
-    const updatedQueries = [query, ...facultyQueries];
     try {
-      saveFacultyQueries(updatedQueries);
-      setFacultyQueries(updatedQueries);
+      await saveFacultyQueries(user.id, query);
+      setFacultyQueries((currentQueries) => [query, ...currentQueries]);
     } catch (error) {
       setStorageError(error instanceof Error ? error.message : "Unable to save the query.");
+      throw error;
     }
   }
 
-  function submitMentorRequest(request) {
+  async function submitMentorRequest(request) {
     setStorageError("");
-    const updatedRequests = [request, ...mentorRequests];
     try {
-      saveMentorSupportRequests(updatedRequests);
-      setMentorRequests(updatedRequests);
+      await saveMentorSupportRequests(user.id, request);
+      setMentorRequests((currentRequests) => [request, ...currentRequests]);
     } catch (error) {
       setStorageError(error instanceof Error ? error.message : "Unable to save the request.");
+      throw error;
     }
   }
 
@@ -109,6 +148,7 @@ export default function SupportSystem() {
       </div>
 
       {storageError && <p className="support-system__error" role="alert">{storageError}</p>}
+      {loading && <p className="support-system__loading" role="status">Loading Supabase records...</p>}
 
       <div className="support-system__body">
         <div className="support-system__content">

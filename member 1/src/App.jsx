@@ -18,8 +18,8 @@ export default function App() {
         <Route path="forgot-password" element={<ForgotPassword />} />
         <Route path="*" element={<NotFound />} />
       </Route>
-      <Route path="student-dashboard" element={<Dashboard />} />
       <Route element={<ProtectedRoute />}>
+        <Route path="student-dashboard" element={<Dashboard />} />
         <Route path="dashboard" element={<Dashboard />} />
       </Route>
     </Routes>

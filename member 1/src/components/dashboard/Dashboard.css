@@ -1528,6 +1528,12 @@
   font-size: 0.82rem;
 }
 
+.support-system__loading {
+  margin: 20px 28px 0;
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
 .support-system__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 290px;

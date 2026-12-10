@@ -23,7 +23,7 @@ export default function MentorSupportPortal({ requests, onSubmit }) {
   const [priority, setPriority] = useState("Medium");
   const [error, setError] = useState("");
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     setError("");
 
@@ -32,17 +32,21 @@ export default function MentorSupportPortal({ requests, onSubmit }) {
       return;
     }
 
-    onSubmit({
-      id: `SUP-${Date.now().toString(36).toUpperCase()}`,
-      studentName: student.name,
-      mentorName: mentor.name,
-      supportCategory,
-      description: description.trim(),
-      preferredContact,
-      priority,
-      submittedAt: new Date().toISOString(),
-      status: "Submitted",
-    });
+    try {
+      await onSubmit({
+        id: `SUP-${Date.now().toString(36).toUpperCase()}`,
+        studentName: student.name,
+        mentorName: mentor.name,
+        supportCategory,
+        description: description.trim(),
+        preferredContact,
+        priority,
+        submittedAt: new Date().toISOString(),
+        status: "Submitted",
+      });
+    } catch {
+      return;
+    }
 
     setDescription("");
   }
