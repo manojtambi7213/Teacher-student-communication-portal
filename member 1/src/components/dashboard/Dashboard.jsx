@@ -58,13 +58,13 @@ export default function Dashboard() {
             onSave={updateProfile}
           />
           <div className="student-dashboard__side">
-            <AttendanceCard />
+            <AttendanceCard profile={profile} />
             <MentorCard profile={profile} />
           </div>
         </div>
 
-        <CourseList />
-        <CourseProgressTracker />
+        <CourseList courses={profile?.courses ?? []} />
+        <CourseProgressTracker courses={profile?.courses ?? []} />
         <SupportSystem profile={profile} />
       </main>
 

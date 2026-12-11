@@ -53,7 +53,7 @@ export default function MentorSupportPortal({ requests, studentName, mentor, onS
     setDescription("");
   }
 
-  if (!mentor) {
+  if (!mentor?.name) {
     return (
       <div className="support-portal">
         <div className="support-portal__intro">

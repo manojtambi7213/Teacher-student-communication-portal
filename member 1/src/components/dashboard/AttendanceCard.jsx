@@ -1,7 +1,15 @@
-import { studentData } from "../../data/studentData";
+export default function AttendanceCard({ profile }) {
+  const attendance = profile?.attendance;
 
-export default function AttendanceCard() {
-  const { attendance } = studentData;
+  if (!attendance) {
+    return (
+      <section className="dashboard-card attendance-card">
+        <span className="dashboard-eyebrow">Attendance</span>
+        <p>Complete your profile to add attendance details.</p>
+      </section>
+    );
+  }
+
   const progress = `${attendance.percentage * 3.6}deg`;
 
   return (

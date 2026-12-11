@@ -294,6 +294,35 @@
   gap: 16px;
 }
 
+.profile-form__courses {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.profile-form__courses-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+}
+
+.profile-form__course {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+}
+
+.profile-form__course-metric {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.5fr) repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.75rem;
+}
+
 .profile-form label {
   display: grid;
   gap: 7px;

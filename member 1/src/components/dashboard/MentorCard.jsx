@@ -15,7 +15,7 @@ function ContactLine({ icon, label, value }) {
 export default function MentorCard({ profile }) {
   const mentor = profile?.mentor;
 
-  if (!mentor) {
+  if (!mentor?.name) {
     return (
       <section className="dashboard-card mentor-card">
         <span className="dashboard-eyebrow">My mentor</span>

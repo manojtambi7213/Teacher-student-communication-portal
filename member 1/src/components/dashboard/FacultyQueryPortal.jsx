@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { studentData } from "../../data/studentData";
+import { useEffect, useState } from "react";
 import SupportTicketList from "./SupportTicketList";
 
 const queryTypes = [
@@ -12,26 +11,41 @@ const queryTypes = [
 ];
 const statusOptions = ["Pending", "Under Review", "Resolved"];
 
-export default function FacultyQueryPortal({ queries, studentName, onSubmit }) {
-  const { courses } = studentData;
-  const [course, setCourse] = useState(courses[0]);
-  const [facultySelection, setFacultySelection] = useState("");
-  const [facultyName, setFacultyName] = useState("");
+export default function FacultyQueryPortal({
+  queries,
+  studentName,
+  courses,
+  faculty,
+  onSubmit,
+}) {
+  const [course, setCourse] = useState(courses[0]?.name ?? "");
+  const [facultyName, setFacultyName] = useState(faculty?.name ?? "");
   const [queryType, setQueryType] = useState(queryTypes[0]);
   const [description, setDescription] = useState("");
   const [priority, setPriority] = useState("Medium");
   const [attachment, setAttachment] = useState(null);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    if (!course && courses.length > 0) setCourse(courses[0].name);
+  }, [course, courses]);
+
+  useEffect(() => {
+    setFacultyName(faculty?.name ?? "");
+  }, [faculty?.name]);
+
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");
 
-    const selectedFaculty =
-      facultySelection === "manual" ? facultyName.trim() : facultySelection;
+    const selectedFaculty = facultyName.trim();
 
     if (!studentName) {
       setError("Complete your student profile before submitting a query.");
+      return;
+    }
+    if (!course) {
+      setError("Add a course to your profile before submitting a query.");
       return;
     }
     if (!selectedFaculty) {
@@ -77,8 +91,7 @@ export default function FacultyQueryPortal({ queries, studentName, onSubmit }) {
       return;
     }
 
-    setFacultySelection("");
-    setFacultyName("");
+    setFacultyName(faculty?.name ?? "");
     setDescription("");
     setAttachment(null);
   }
@@ -100,31 +113,21 @@ export default function FacultyQueryPortal({ queries, studentName, onSubmit }) {
           <label>
             <span>Course / subject</span>
             <select value={course} onChange={(event) => setCourse(event.target.value)}>
-              {courses.map((courseName) => (
-                <option key={courseName} value={courseName}>{courseName}</option>
+              {courses.map((courseData, index) => (
+                <option key={`${courseData.name}-${index}`} value={courseData.name}>
+                  {courseData.name || "Untitled course"}
+                </option>
               ))}
             </select>
           </label>
           <label>
-            <span>Faculty</span>
-            <select
-              value={facultySelection}
-              onChange={(event) => setFacultySelection(event.target.value)}
-            >
-              <option value="">Select faculty</option>
-              <option value="manual">Enter faculty name manually</option>
-            </select>
+            <span>Faculty name</span>
+            <input
+              value={facultyName}
+              onChange={(event) => setFacultyName(event.target.value)}
+              placeholder="Enter the faculty member's name"
+            />
           </label>
-          {facultySelection === "manual" && (
-            <label>
-              <span>Faculty name</span>
-              <input
-                value={facultyName}
-                onChange={(event) => setFacultyName(event.target.value)}
-                placeholder="Enter the faculty member's name"
-              />
-            </label>
-          )}
           <label>
             <span>Query type</span>
             <select value={queryType} onChange={(event) => setQueryType(event.target.value)}>

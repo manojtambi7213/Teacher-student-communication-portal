@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowIcon, CheckIcon } from "../components/Icons";
-import { studentData } from "../data/studentData";
 
 const features = [
   {
@@ -21,7 +20,6 @@ const features = [
 ];
 
 export function Home() {
-  const { attendance, courses } = studentData;
   const overviewItems = [
     ["Demo Mentor", "Example mentor profile", "Mentor"],
     ["Demo Student", "Example student profile", "Student"],
@@ -77,11 +75,11 @@ export function Home() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-2xl bg-indigo-50 p-4">
                   <p className="text-sm text-slate-500">Academic courses</p>
-                  <p className="mt-2 text-3xl font-bold text-primary">{courses.length}</p>
+                  <p className="mt-2 text-3xl font-bold text-primary">—</p>
                 </div>
                 <div className="rounded-2xl bg-emerald-50 p-4">
                   <p className="text-sm text-slate-500">Attendance</p>
-                  <p className="mt-2 text-3xl font-bold text-emerald-700">{attendance.percentage}%</p>
+                  <p className="mt-2 text-3xl font-bold text-emerald-700">—</p>
                 </div>
               </div>
               <div className="mt-4 space-y-3">

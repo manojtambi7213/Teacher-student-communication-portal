@@ -54,6 +54,24 @@ export interface StudentProfileData {
     designation: string;
     department: string;
   };
+  faculty: {
+    name: string;
+    mobile: string;
+    email: string;
+    employeeId: string;
+    designation: string;
+    department: string;
+  };
+  attendance: {
+    percentage: number;
+    status: string;
+  };
+  courses: Array<{
+    name: string;
+    topics: { completed: number; total: number };
+    tests: { completed: number; total: number };
+    assignments: { completed: number; total: number };
+  }>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -96,6 +114,47 @@ function normalizeStudentProfile(value: unknown): StudentProfileData | null {
 
   const profile = value as StudentProfileData;
   const mentor = profile.mentor;
+  const faculty = profile.faculty;
+  const attendance = profile.attendance;
+  const courses = Array.isArray(profile.courses) ? profile.courses : [];
+
+  function metric(value: unknown) {
+    return typeof value === "number" && Number.isFinite(value) && value >= 0
+      ? value
+      : 0;
+  }
+
+  function normalizeCourse(course: unknown) {
+    const data = course && typeof course === "object"
+      ? course as Record<string, unknown>
+      : {};
+    const topics = data.topics && typeof data.topics === "object"
+      ? data.topics as Record<string, unknown>
+      : {};
+    const tests = data.tests && typeof data.tests === "object"
+      ? data.tests as Record<string, unknown>
+      : {};
+    const assignments = data.assignments && typeof data.assignments === "object"
+      ? data.assignments as Record<string, unknown>
+      : {};
+
+    return {
+      name: typeof data.name === "string" ? data.name : "",
+      topics: {
+        completed: metric(topics.completed),
+        total: metric(topics.total),
+      },
+      tests: {
+        completed: metric(tests.completed),
+        total: metric(tests.total),
+      },
+      assignments: {
+        completed: metric(assignments.completed),
+        total: metric(assignments.total),
+      },
+    };
+  }
+
   return {
     ...profile,
     mentor: {
@@ -106,6 +165,23 @@ function normalizeStudentProfile(value: unknown): StudentProfileData | null {
       designation: mentor?.designation ?? "",
       department: mentor?.department ?? "",
     },
+    faculty: {
+      name: faculty?.name ?? "",
+      mobile: faculty?.mobile ?? "",
+      email: faculty?.email ?? "",
+      employeeId: faculty?.employeeId ?? "",
+      designation: faculty?.designation ?? "",
+      department: faculty?.department ?? "",
+    },
+    attendance: {
+      percentage:
+        typeof attendance?.percentage === "number" &&
+        Number.isFinite(attendance.percentage)
+          ? attendance.percentage
+          : 0,
+      status: attendance?.status ?? "",
+    },
+    courses: courses.map(normalizeCourse),
   };
 }
 

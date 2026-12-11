@@ -156,6 +156,8 @@ export default function SupportSystem({ profile }) {
             <FacultyQueryPortal
               queries={facultyQueries}
               studentName={profile?.name ?? ""}
+              courses={profile?.courses ?? []}
+              faculty={profile?.faculty}
               onSubmit={submitFacultyQuery}
             />
           ) : (

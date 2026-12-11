@@ -38,6 +38,19 @@ function emptyProfile(fullName, email) {
       designation: "",
       department: "",
     },
+    faculty: {
+      name: "",
+      mobile: "",
+      email: "",
+      employeeId: "",
+      designation: "",
+      department: "",
+    },
+    attendance: {
+      percentage: 0,
+      status: "",
+    },
+    courses: [],
   };
 }
 
@@ -72,6 +85,68 @@ export default function StudentProfile({ profile, fullName, email, onSave }) {
     setForm((current) => ({
       ...current,
       mentor: { ...current.mentor, [field]: value },
+    }));
+  }
+
+  function updateFaculty(field, value) {
+    setForm((current) => ({
+      ...current,
+      faculty: { ...current.faculty, [field]: value },
+    }));
+  }
+
+  function updateAttendance(field, value) {
+    setForm((current) => ({
+      ...current,
+      attendance: { ...current.attendance, [field]: value },
+    }));
+  }
+
+  function addCourse() {
+    setForm((current) => ({
+      ...current,
+      courses: [
+        ...current.courses,
+        {
+          name: "",
+          topics: { completed: 0, total: 0 },
+          tests: { completed: 0, total: 0 },
+          assignments: { completed: 0, total: 0 },
+        },
+      ],
+    }));
+  }
+
+  function updateCourse(index, field, value) {
+    setForm((current) => ({
+      ...current,
+      courses: current.courses.map((course, courseIndex) =>
+        courseIndex === index ? { ...course, [field]: value } : course,
+      ),
+    }));
+  }
+
+  function updateCourseMetric(index, metric, field, value) {
+    setForm((current) => ({
+      ...current,
+      courses: current.courses.map((course, courseIndex) =>
+        courseIndex === index
+          ? {
+              ...course,
+              [metric]: {
+                ...course[metric],
+                [field]: Math.max(0, Number(value) || 0),
+              },
+            }
+          : course,
+      ),
+    }));
+  }
+
+  function removeCourse(index) {
+    setForm((current) => ({
+      ...current,
+      courses: current.courses.filter((_, courseIndex) => courseIndex !== index),
     }));
   }
 
@@ -132,6 +207,33 @@ export default function StudentProfile({ profile, fullName, email, onSave }) {
             <label><span>Mentor employee ID</span><input value={form.mentor.employeeId} onChange={(event) => updateMentor("employeeId", event.target.value)} /></label>
             <label><span>Mentor designation</span><input value={form.mentor.designation} onChange={(event) => updateMentor("designation", event.target.value)} /></label>
             <label><span>Mentor department</span><input value={form.mentor.department} onChange={(event) => updateMentor("department", event.target.value)} /></label>
+            <label><span>Faculty name</span><input value={form.faculty.name} onChange={(event) => updateFaculty("name", event.target.value)} /></label>
+            <label><span>Faculty email</span><input type="email" value={form.faculty.email} onChange={(event) => updateFaculty("email", event.target.value)} /></label>
+            <label><span>Faculty mobile number</span><input type="tel" value={form.faculty.mobile} onChange={(event) => updateFaculty("mobile", event.target.value)} /></label>
+            <label><span>Faculty employee ID</span><input value={form.faculty.employeeId} onChange={(event) => updateFaculty("employeeId", event.target.value)} /></label>
+            <label><span>Faculty designation</span><input value={form.faculty.designation} onChange={(event) => updateFaculty("designation", event.target.value)} /></label>
+            <label><span>Faculty department</span><input value={form.faculty.department} onChange={(event) => updateFaculty("department", event.target.value)} /></label>
+            <label><span>Attendance percentage</span><input type="number" min="0" max="100" value={form.attendance.percentage} onChange={(event) => updateAttendance("percentage", Math.min(100, Math.max(0, Number(event.target.value) || 0)))} /></label>
+            <label><span>Attendance status</span><input value={form.attendance.status} onChange={(event) => updateAttendance("status", event.target.value)} /></label>
+          </div>
+          <div className="profile-form__courses">
+            <div className="profile-form__courses-heading">
+              <span>Courses and progress</span>
+              <button type="button" onClick={addCourse}>Add course</button>
+            </div>
+            {form.courses.map((course, index) => (
+              <div className="profile-form__course" key={index}>
+                <label><span>Course name</span><input value={course.name} onChange={(event) => updateCourse(index, "name", event.target.value)} /></label>
+                {["topics", "tests", "assignments"].map((metric) => (
+                  <div className="profile-form__course-metric" key={metric}>
+                    <span>{metric}</span>
+                    <label><span>Completed</span><input type="number" min="0" value={course[metric].completed} onChange={(event) => updateCourseMetric(index, metric, "completed", event.target.value)} /></label>
+                    <label><span>Total</span><input type="number" min="0" value={course[metric].total} onChange={(event) => updateCourseMetric(index, metric, "total", event.target.value)} /></label>
+                  </div>
+                ))}
+                <button type="button" className="profile-form__secondary" onClick={() => removeCourse(index)}>Remove course</button>
+              </div>
+            ))}
           </div>
           <div className="profile-form__actions">
             {profile && <button type="button" className="profile-form__secondary" onClick={() => setEditing(false)}>Cancel</button>}
@@ -176,6 +278,14 @@ export default function StudentProfile({ profile, fullName, email, onSave }) {
         <Detail label="Mentor employee ID" value={student.mentor.employeeId} />
         <Detail label="Mentor designation" value={student.mentor.designation} />
         <Detail label="Mentor department" value={student.mentor.department} />
+        <Detail label="Faculty" value={student.faculty.name} />
+        <Detail label="Faculty email" value={student.faculty.email} />
+        <Detail label="Faculty mobile" value={student.faculty.mobile} />
+        <Detail label="Faculty employee ID" value={student.faculty.employeeId} />
+        <Detail label="Faculty designation" value={student.faculty.designation} />
+        <Detail label="Faculty department" value={student.faculty.department} />
+        <Detail label="Attendance" value={`${student.attendance.percentage}%`} />
+        <Detail label="Attendance status" value={student.attendance.status} />
       </dl>
 
       <div className="student-profile__school">

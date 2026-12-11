@@ -1,43 +1,42 @@
 import { useMemo, useState } from "react";
-import { studentData } from "../../data/studentData";
 import CourseProgressCard from "./CourseProgressCard";
 import ProgressAnalytics from "./ProgressAnalytics";
 
 function calculateCompletion({ topics, tests, assignments }) {
   const completed = topics.completed + tests.completed + assignments.completed;
   const total = topics.total + tests.total + assignments.total;
-  return Math.round((completed / total) * 100);
+  return total > 0 ? Math.round((completed / total) * 100) : 0;
 }
 
-export default function CourseProgressTracker() {
+export default function CourseProgressTracker({ courses }) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [sort, setSort] = useState("highest");
 
   const courseMetrics = useMemo(
     () =>
-      studentData.courses.map((name, index) => {
-        const progress = studentData.courseProgress[index];
-        return {
-          name,
-          index,
-          ...progress,
-          completion: calculateCompletion(progress),
-        };
-      }),
-    [],
+      courses.map((course, index) => ({
+        ...course,
+        index,
+        completion: calculateCompletion(course),
+      })),
+    [courses],
   );
 
-  const average = Math.round(
-    courseMetrics.reduce((sum, course) => sum + course.completion, 0) /
-      courseMetrics.length,
-  );
+  const average = courseMetrics.length
+    ? Math.round(
+        courseMetrics.reduce((sum, course) => sum + course.completion, 0) /
+          courseMetrics.length,
+      )
+    : 0;
 
-  const strongest = courseMetrics.reduce((best, course) =>
-    course.completion > best.completion ? course : best,
+  const strongest = courseMetrics.reduce(
+    (best, course) => course.completion > best.completion ? course : best,
+    courseMetrics[0],
   );
-  const weakest = courseMetrics.reduce((lowest, course) =>
-    course.completion < lowest.completion ? course : lowest,
+  const weakest = courseMetrics.reduce(
+    (lowest, course) => course.completion < lowest.completion ? course : lowest,
+    courseMetrics[0],
   );
 
   const visibleCourses = useMemo(() => {
@@ -75,13 +74,13 @@ export default function CourseProgressTracker() {
       <div className="progress-summary">
         <div>
           <span>Strongest subject</span>
-          <strong>{strongest.name}</strong>
-          <small>{strongest.completion}% complete</small>
+          <strong>{strongest?.name ?? "No course added"}</strong>
+          <small>{strongest?.completion ?? 0}% complete</small>
         </div>
         <div>
           <span>Weakest subject</span>
-          <strong>{weakest.name}</strong>
-          <small>{weakest.completion}% complete</small>
+          <strong>{weakest?.name ?? "No course added"}</strong>
+          <small>{weakest?.completion ?? 0}% complete</small>
         </div>
       </div>
 
