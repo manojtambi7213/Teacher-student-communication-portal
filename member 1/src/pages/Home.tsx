@@ -21,11 +21,11 @@ const features = [
 ];
 
 export function Home() {
-  const { student, mentor, attendance, courses } = studentData;
+  const { attendance, courses } = studentData;
   const overviewItems = [
-    [mentor.name, mentor.designation, "Mentor"],
-    [student.name, student.program, "Student"],
-    [student.school, `${student.status} • ${student.semester}`, "Profile"],
+    ["Demo Mentor", "Example mentor profile", "Mentor"],
+    ["Demo Student", "Example student profile", "Student"],
+    ["Demo School", "Example school profile", "Profile"],
   ];
 
   return (
@@ -90,7 +90,10 @@ export function Home() {
                     <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl font-bold ${index === 0 ? "bg-indigo-100 text-primary" : "bg-slate-100 text-slate-600"}`}>
                       {name.charAt(0)}
                     </span>
-                    <div className="min-w-0 flex-1">
+                    <div
+                      className="min-w-0 flex-1 select-none blur-sm"
+                      aria-label="Demo profile details are blurred"
+                    >
                       <p className="text-sm font-bold">{name}</p>
                       <p className="truncate text-xs text-slate-500">{text}</p>
                     </div>

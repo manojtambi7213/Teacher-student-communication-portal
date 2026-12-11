@@ -11,10 +11,12 @@ Supabase Auth for email/password authentication.
    npm install
    ```
 
-2. Copy `.env.example` to `.env` and add your Supabase project URL and anon key.
+2. Copy `.env.example` to `.env`, add your Supabase project URL and anon key,
+   and set `VITE_APP_URL` to your deployed HTTPS site URL.
 
-3. In Supabase Authentication settings, enable email/password auth and add the
-   local app URL (`http://localhost:5173`) to the allowed redirect URLs.
+3. In Supabase Authentication settings, enable email/password auth and add
+   `https://teacher-student-portal-omega.vercel.app/**` to the allowed redirect
+   URLs. For local development, also add `http://localhost:5173/**`.
 
 4. Start the app:
 

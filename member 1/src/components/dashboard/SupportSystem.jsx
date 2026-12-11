@@ -18,7 +18,7 @@ function formatDate(date) {
   }).format(new Date(date));
 }
 
-export default function SupportSystem() {
+export default function SupportSystem({ profile }) {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState("faculty");
   const [facultyQueries, setFacultyQueries] = useState([]);
@@ -153,9 +153,18 @@ export default function SupportSystem() {
       <div className="support-system__body">
         <div className="support-system__content">
           {activeTab === "faculty" ? (
-            <FacultyQueryPortal queries={facultyQueries} onSubmit={submitFacultyQuery} />
+            <FacultyQueryPortal
+              queries={facultyQueries}
+              studentName={profile?.name ?? ""}
+              onSubmit={submitFacultyQuery}
+            />
           ) : (
-            <MentorSupportPortal requests={mentorRequests} onSubmit={submitMentorRequest} />
+            <MentorSupportPortal
+              requests={mentorRequests}
+              studentName={profile?.name ?? ""}
+              mentor={profile?.mentor}
+              onSubmit={submitMentorRequest}
+            />
           )}
         </div>
 

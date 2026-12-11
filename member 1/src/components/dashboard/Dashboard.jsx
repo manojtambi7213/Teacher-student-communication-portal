@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { studentData } from "../../data/studentData";
 import { Logo } from "../Logo";
 import AttendanceCard from "./AttendanceCard";
 import CourseList from "./CourseList";
@@ -11,9 +10,11 @@ import SupportSystem from "./SupportSystem";
 import "./Dashboard.css";
 
 export default function Dashboard() {
-  const { user, signOut } = useAuth();
+  const { user, profile, signOut, updateProfile } = useAuth();
   const navigate = useNavigate();
-  const { student } = studentData;
+  const displayName =
+    profile?.name ?? user?.user_metadata.full_name ?? user?.email ?? "Student";
+  const semester = profile?.semester ?? "Complete your profile";
 
   async function handleSignOut() {
     await signOut();
@@ -26,7 +27,7 @@ export default function Dashboard() {
         <div className="student-dashboard__header-inner">
           <Logo />
           <div className="student-dashboard__header-actions">
-            <span className="student-dashboard__semester">{student.semester}</span>
+            <span className="student-dashboard__semester">{semester}</span>
             {user && (
               <button type="button" onClick={handleSignOut}>
                 Sign out
@@ -40,26 +41,31 @@ export default function Dashboard() {
         <section className="student-dashboard__welcome">
           <div>
             <span>Student dashboard</span>
-            <h1>Welcome back, {student.name}</h1>
+            <h1>Welcome back, {displayName}</h1>
             <p>Here is a clear overview of your academic profile and semester.</p>
           </div>
           <div className="student-dashboard__welcome-badge">
             <small>Academic status</small>
-            <strong>{student.status}</strong>
+            <strong>{profile?.status ?? "Profile setup"}</strong>
           </div>
         </section>
 
         <div className="student-dashboard__grid">
-          <StudentProfile />
+          <StudentProfile
+            profile={profile}
+            fullName={user?.user_metadata.full_name}
+            email={user?.email}
+            onSave={updateProfile}
+          />
           <div className="student-dashboard__side">
             <AttendanceCard />
-            <MentorCard />
+            <MentorCard profile={profile} />
           </div>
         </div>
 
         <CourseList />
         <CourseProgressTracker />
-        <SupportSystem />
+        <SupportSystem profile={profile} />
       </main>
 
       <footer className="student-dashboard__footer">

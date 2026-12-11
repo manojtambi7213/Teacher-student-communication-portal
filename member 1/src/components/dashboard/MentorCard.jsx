@@ -1,4 +1,4 @@
-import { getInitials, studentData } from "../../data/studentData";
+import { getInitials } from "../../data/studentData";
 
 function ContactLine({ icon, label, value }) {
   return (
@@ -12,8 +12,18 @@ function ContactLine({ icon, label, value }) {
   );
 }
 
-export default function MentorCard() {
-  const { mentor } = studentData;
+export default function MentorCard({ profile }) {
+  const mentor = profile?.mentor;
+
+  if (!mentor) {
+    return (
+      <section className="dashboard-card mentor-card">
+        <span className="dashboard-eyebrow">My mentor</span>
+        <h2>Complete your profile</h2>
+        <p>Add your mentor details to see them here.</p>
+      </section>
+    );
+  }
 
   return (
     <section className="dashboard-card mentor-card">

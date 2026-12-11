@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { studentData } from "../../data/studentData";
 import SupportTicketList from "./SupportTicketList";
 
 const supportCategories = [
@@ -15,8 +14,7 @@ const supportCategories = [
 ];
 const statusOptions = ["Submitted", "Assigned", "In Progress", "Resolved"];
 
-export default function MentorSupportPortal({ requests, onSubmit }) {
-  const { student, mentor } = studentData;
+export default function MentorSupportPortal({ requests, studentName, mentor, onSubmit }) {
   const [supportCategory, setSupportCategory] = useState(supportCategories[0]);
   const [description, setDescription] = useState("");
   const [preferredContact, setPreferredContact] = useState("In-Person Meeting");
@@ -27,6 +25,10 @@ export default function MentorSupportPortal({ requests, onSubmit }) {
     event.preventDefault();
     setError("");
 
+    if (!studentName) {
+      setError("Complete your student profile before submitting a request.");
+      return;
+    }
     if (description.trim().length < 10) {
       setError("Describe your support request in at least 10 characters.");
       return;
@@ -35,7 +37,7 @@ export default function MentorSupportPortal({ requests, onSubmit }) {
     try {
       await onSubmit({
         id: `SUP-${Date.now().toString(36).toUpperCase()}`,
-        studentName: student.name,
+        studentName,
         mentorName: mentor.name,
         supportCategory,
         description: description.trim(),
@@ -49,6 +51,18 @@ export default function MentorSupportPortal({ requests, onSubmit }) {
     }
 
     setDescription("");
+  }
+
+  if (!mentor) {
+    return (
+      <div className="support-portal">
+        <div className="support-portal__intro">
+          <span className="dashboard-eyebrow">Personal mentoring</span>
+          <h2>Complete your profile</h2>
+          <p>Add your mentor details before submitting a support request.</p>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -78,7 +92,7 @@ export default function MentorSupportPortal({ requests, onSubmit }) {
         <div className="support-form__grid">
           <label>
             <span>Student name</span>
-            <input value={student.name} readOnly />
+            <input value={studentName} readOnly />
           </label>
           <label>
             <span>Mentor name</span>

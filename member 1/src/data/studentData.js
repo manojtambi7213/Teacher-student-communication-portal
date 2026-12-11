@@ -1,32 +1,4 @@
 export const studentData = {
-  student: {
-    name: "T M Manoj",
-    applicationNumber: "UGCET2501985",
-    srnNumber: "R25EH142",
-    school: "School of Computer Science and Engineering - Group B",
-    program: "B.Tech in Artificial Intelligence and Data Science (2025-2029)",
-    semester: "BT-AIDS-2025-2029-Sem-3-C",
-    dateOfAdmission: "2025-09-03",
-    status: "Pursuing",
-    dateOfBirth: "2007-06-20",
-    officialEmail: "ugcet2501985@reva.edu.in",
-    mobileNumber: "+91-6305248278",
-    address: {
-      street: "6-7-56 Shankarappa Street Railway Road",
-      city: "Hindupur",
-      pin: "515201",
-      state: "Andhra Pradesh",
-      country: "India",
-    },
-  },
-  mentor: {
-    name: "Vishwanath Hulipalled",
-    mobile: "9448239726",
-    email: "vishwanath.rh@reva.edu.in",
-    employeeId: "REVA01031",
-    designation: "Professor",
-    department: "School of Computer Science and Engineering - Group B",
-  },
   attendance: {
     percentage: 79,
     status: "Good",

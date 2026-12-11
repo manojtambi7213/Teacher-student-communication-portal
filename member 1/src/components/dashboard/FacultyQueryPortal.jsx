@@ -12,8 +12,8 @@ const queryTypes = [
 ];
 const statusOptions = ["Pending", "Under Review", "Resolved"];
 
-export default function FacultyQueryPortal({ queries, onSubmit }) {
-  const { student, courses } = studentData;
+export default function FacultyQueryPortal({ queries, studentName, onSubmit }) {
+  const { courses } = studentData;
   const [course, setCourse] = useState(courses[0]);
   const [facultySelection, setFacultySelection] = useState("");
   const [facultyName, setFacultyName] = useState("");
@@ -30,6 +30,10 @@ export default function FacultyQueryPortal({ queries, onSubmit }) {
     const selectedFaculty =
       facultySelection === "manual" ? facultyName.trim() : facultySelection;
 
+    if (!studentName) {
+      setError("Complete your student profile before submitting a query.");
+      return;
+    }
     if (!selectedFaculty) {
       setError("Select or enter the faculty member for this query.");
       return;
@@ -57,7 +61,7 @@ export default function FacultyQueryPortal({ queries, onSubmit }) {
     try {
       await onSubmit({
         id: `FAC-${Date.now().toString(36).toUpperCase()}`,
-        studentName: student.name,
+        studentName,
         course,
         facultyName: selectedFaculty,
         queryType,
@@ -91,7 +95,7 @@ export default function FacultyQueryPortal({ queries, onSubmit }) {
         <div className="support-form__grid">
           <label>
             <span>Student name</span>
-            <input value={student.name} readOnly />
+            <input value={studentName} readOnly />
           </label>
           <label>
             <span>Course / subject</span>
